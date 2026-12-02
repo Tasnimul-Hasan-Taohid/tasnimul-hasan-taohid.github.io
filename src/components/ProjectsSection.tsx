@@ -100,10 +100,10 @@ const ProjectsSection = () => (
               </motion.div>
               <div>
                 <h3 className="h3">Bortoni</h3>
-                <small>My previous startup · 2024 – 2025</small>
+                <small>My previous startup · 2023 – 2025</small>
               </div>
             </div>
-            <p>The sustainable innovation startup I founded and led from 2024 to 2025: tech-driven solutions from agritech innovations to environmental impact products, built to create lasting change in Bangladesh and beyond.</p>
+            <p>The sustainable innovation startup I founded and led from 2023 to 2025: tech-driven solutions from agritech innovations to environmental impact products, built to create lasting change in Bangladesh and beyond.</p>
             <div className="tags">
               {["Agritech", "Sustainability", "Felight"].map((t) => <span className="tag" key={t}>{t}</span>)}
             </div>

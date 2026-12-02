@@ -44,11 +44,12 @@ export const stats: { value: number; prefix?: string; suffix: string; label: str
 
 export type TimelineItem = { type: "work" | "edu"; title: string; org: string; period: string; desc: string };
 export const timeline: TimelineItem[] = [
-  { type: "work", title: "CEO & Co-founder", org: "Xenon Industries", period: "Now", desc: "Leading a desk-gadget startup at the DIU FabLab. Makers of PikoBot, winner at the Bangladesh ICT & Innovation Awards 2026, with TofuBot, Zen Lamp and a clock on the way." },
-  { type: "work", title: "Founder & CEO", org: "Bortoni", period: "Jan 2024 – 2025", desc: "Pioneered sustainable innovation. Led product development, business strategy, and global competition entries." },
+  { type: "work", title: "CEO & Co-founder", org: "Xenon Industries", period: "Mar 2025 – Present", desc: "Leading a desk-gadget startup in Dhaka, building at the DIU FabLab. Makers of PikoBot, winner at the Bangladesh ICT & Innovation Awards 2026, with TofuBot, Zen Lamp and a clock on the way." },
+  { type: "work", title: "Vice President", org: "FabLab DIU Students' Forum", period: "Jun 2025 – Present", desc: "Supporting student innovation, prototyping and startup-focused initiatives. Collaborating with students, mentors and industry partners to build an active innovation ecosystem at Daffodil International University." },
+  { type: "work", title: "Associate PR Secretary", org: "Daffodil Entrepreneurs' Club", period: "Jul 2024 – Nov 2026", desc: "Grew from General Member (Jul 2024) to Executive Member (Feb 2025) to Associate PR Secretary on the 2026 Executive Committee. Managed public relations, media content, outreach and event promotion." },
+  { type: "work", title: "Founder & CEO", org: "Bortoni", period: "Jan 2023 – May 2025", desc: "Founded and led a sustainable innovation startup from Rajshahi. Led product development, business strategy, and global competition entries." },
   { type: "work", title: "Energy Innovation Fellow", org: "PRAAN – Participatory Research & Action Network", period: "Jun – Oct 2024", desc: "Fellowship focused on energy innovation and sustainable solutions in Bangladesh." },
-  { type: "work", title: "Chief Technology Officer", org: "Xenon Industries", period: "Feb – May 2024", desc: "Led technology strategy and product development for the team." },
-  { type: "edu", title: "Erasmus+ Exchange", org: "UCAM, Murcia, Spain", period: "2025", desc: "International exchange program expanding global perspective and network." },
+  { type: "edu", title: "Erasmus+ Exchange", org: "UCAM, Murcia, Spain", period: "Spring 2026", desc: "Completed an international exchange semester, expanding global perspective and network." },
   { type: "edu", title: "Bachelor in Innovation & Entrepreneurship", org: "Daffodil International University", period: "2024 – 2027", desc: "GPA 3.82. Active in research, competitions, and entrepreneurial projects." },
   { type: "edu", title: "HSC in Science", org: "Shahid AHM Kamaruzzaman Govt College", period: "2022 – 2023", desc: "GPA 4.94" },
 ];

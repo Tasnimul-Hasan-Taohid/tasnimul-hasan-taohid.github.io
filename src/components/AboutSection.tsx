@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 import { stats } from "@/data/content";
 
 const cards = [
-  { icon: MapPin, title: "Based In", text: "Currently on Erasmus+ exchange at UCAM, Murcia, Spain. Originally from Rajshahi, Bangladesh.", c: "var(--orange)" },
+  { icon: MapPin, title: "Based In", text: "Dhaka, Bangladesh. Originally from Rajshahi. Completed an Erasmus+ exchange semester at UCAM, Murcia, Spain.", c: "var(--orange)" },
   { icon: GraduationCap, title: "Education", text: "Bachelor in Innovation & Entrepreneurship at Daffodil International University. CGPA 3.82. HSC Science, GPA 4.94", c: "var(--frost)" },
   { icon: Cpu, title: "Passion", text: "Deep interest in robotics, sustainable tech and building products for social impact.", c: "var(--sage)" },
 ];
@@ -37,7 +37,7 @@ const AboutSection = () => (
             from rural bangladesh to the <span className="accent">global stage.</span>
           </h2>
           <p>
-            A <strong>21-year-old entrepreneur</strong> who started his startup journey at 18. He is now <strong>CEO &amp; Co-founder of Xenon Industries</strong>, building desk gadgets like the award-winning PikoBot out of the DIU FabLab. Before that he founded Bortoni, a sustainable innovation startup he ran from 2024 to 2025. Tasnimul is on a mission to build scalable products that create lasting change.
+            A <strong>21-year-old entrepreneur</strong> who started his startup journey at 18. He is now <strong>CEO &amp; Co-founder of Xenon Industries</strong>, building desk gadgets like the award-winning PikoBot out of the DIU FabLab, where he is also Vice President of the FabLab DIU Students' Forum. Before that he founded Bortoni, a sustainable innovation startup he ran from 2023 to 2025. Tasnimul is on a mission to build scalable products that create lasting change.
           </p>
         </Reveal>
 
