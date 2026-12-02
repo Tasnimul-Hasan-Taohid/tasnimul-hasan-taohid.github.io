@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import Ticker from "@/components/Ticker";
 import AboutSection from "@/components/AboutSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import AwardsSection from "@/components/AwardsSection";
@@ -7,23 +8,23 @@ import ProjectsSection from "@/components/ProjectsSection";
 import MediaSection from "@/components/MediaSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import FloatingOrbs from "@/components/FloatingOrbs";
 
 const Index = () => (
-  <div className="min-h-screen bg-background text-foreground relative">
-    <FloatingOrbs />
-    <div className="relative z-10">
-      <Navbar />
+  <>
+    <a className="skip" href="#about">Skip to content</a>
+    <Navbar />
+    <main>
       <HeroSection />
+      <Ticker />
       <AboutSection />
       <ExperienceSection />
       <AwardsSection />
       <ProjectsSection />
       <MediaSection />
       <ContactSection />
-      <Footer />
-    </div>
-  </div>
+    </main>
+    <Footer />
+  </>
 );
 
 export default Index;

@@ -1,132 +1,149 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, Bot, Leaf } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Bot, Leaf } from "lucide-react";
 import felightImg from "@/assets/felight.jpg";
+import Reveal from "./Reveal";
 
-const ProjectsSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+const card = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+};
 
-  return (
-    <section id="projects" className="section-padding" ref={ref}>
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-primary text-sm tracking-widest uppercase mb-3">Projects</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-2 text-foreground">
-            Things I'm <span className="text-gradient">building</span>.
-          </h2>
-          <div className="w-16 h-0.5 bg-primary/40 mb-14" />
-        </motion.div>
+// little line drawings of what's coming next at Xenon (same art as xenonin.com)
+const lab = [
+  {
+    name: "TofuBot", href: "https://xenonin.com/tofubot/", c: "var(--frost)",
+    art: (
+      <svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#1C1A17" strokeWidth="5" strokeLinejoin="round">
+        <rect x="46" y="36" width="108" height="104" rx="20" fill="#FFFFFF" />
+        <rect x="62" y="52" width="76" height="62" rx="9" fill="#0A0A0A" stroke="none" />
+        <path d="M68 140h64l10 26H58z" fill="#FFFFFF" /></g>
+        <rect x="80" y="70" width="13" height="22" rx="5" fill="#EAF3FF" /><rect x="107" y="70" width="13" height="22" rx="5" fill="#EAF3FF" />
+      </svg>
+    ),
+  },
+  {
+    name: "Zen Lamp", href: "https://xenonin.com/zen-lamp/", c: "var(--sage)",
+    art: (
+      <svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#1C1A17" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
+        <ellipse cx="100" cy="112" rx="46" ry="10" fill="#FFF3C9" stroke="none" opacity=".7" />
+        <path d="M72 40h56l22 58H50z" fill="#F7F6F3" />
+        <path d="M100 98v62" fill="none" /><rect x="68" y="160" width="64" height="12" rx="6" fill="#F7F6F3" /></g>
+      </svg>
+    ),
+  },
+  {
+    name: "Clock", href: "https://xenonin.com/clock/", c: "var(--sky)", fg: "var(--pla)",
+    art: (
+      <svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#F7F6F3" strokeWidth="5" strokeLinejoin="round">
+        <rect x="26" y="62" width="148" height="78" rx="18" fill="#1C1A17" /><path d="M60 140l-8 20M140 140l8 20" strokeLinecap="round" /></g>
+        <text x="100" y="114" textAnchor="middle" fontFamily="Silkscreen, monospace" fontSize="34" fill="#EAF3FF">--:--</text>
+      </svg>
+    ),
+  },
+];
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Bortoni */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(0,0,0,0.08)" }}
-            className="glass-card p-8 group cursor-default"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <motion.div
-                whileHover={{ rotate: 12, scale: 1.15 }}
-                transition={{ type: "spring", stiffness: 300 }}
-                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"
-              >
-                <Leaf className="text-primary" size={24} />
+const ProjectsSection = () => (
+  <section id="projects" className="section" aria-labelledby="projectsTitle">
+    <div className="wrap">
+      <Reveal className="section__head">
+        <div>
+          <p className="kicker">PROJECTS</p>
+          <h2 className="display h2" id="projectsTitle">things i'm <span className="accent">building.</span></h2>
+        </div>
+        <p className="lede">Hardware, sustainability and the businesses around them. Made in Bangladesh, built for everywhere.</p>
+      </Reveal>
+
+      <div className="projects">
+        {/* Bortoni */}
+        <motion.article className="project" style={{ ["--c" as string]: "var(--sage)" }} {...card} transition={{ duration: 0.6, delay: 0.05 }}>
+          <div className="project__media">
+            <img src={felightImg} alt="Felight - Bortoni sustainable innovation product" loading="lazy" />
+          </div>
+          <div className="project__body">
+            <div className="project__head">
+              <motion.div className="project__icon" whileHover={{ rotate: 12, scale: 1.12 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Leaf size={26} />
               </motion.div>
               <div>
-                <h3 className="font-heading text-xl font-bold text-foreground">Bortoni</h3>
-                <p className="text-xs text-muted-foreground">Sustainable Innovation Startup</p>
+                <h3 className="h3">Bortoni</h3>
+                <small>Sustainable Innovation Startup</small>
               </div>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              A startup pioneering tech-driven sustainable solutions. From agritech innovations to environmental impact products building scalable ventures for create lasting change in Bangladesh and beyond.
-            </p>
-            <div className="aspect-video rounded-xl overflow-hidden mb-4 border border-border">
-              <img
-                src={felightImg}
-                alt="Felight - Bortoni sustainable innovation product"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
+            <p>A startup pioneering tech-driven sustainable solutions. From agritech innovations to environmental impact products building scalable ventures for create lasting change in Bangladesh and beyond.</p>
+            <div className="tags">
+              {["Agritech", "Sustainability", "Felight"].map((t) => <span className="tag" key={t}>{t}</span>)}
             </div>
-            <motion.a
-              href="https://bortonibd.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ x: 4 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 text-primary text-sm hover:underline"
-            >
-              Visit bortonibd.com <ExternalLink size={14} />
-            </motion.a>
-          </motion.div>
+            <div className="project__links">
+              <a className="link-arrow" href="https://bortonibd.com" target="_blank" rel="noopener noreferrer">Visit bortonibd.com <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+        </motion.article>
 
-          {/* Pikobot */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(0,0,0,0.08)" }}
-            className="glass-card p-8 group cursor-default"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <motion.div
-                whileHover={{ rotate: -12, scale: 1.15 }}
-                transition={{ type: "spring", stiffness: 300 }}
-                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"
-              >
-                <Bot className="text-primary" size={24} />
+        {/* PikoBot */}
+        <motion.article className="project" style={{ ["--c" as string]: "var(--orange)" }} {...card} transition={{ duration: 0.6, delay: 0.15 }}>
+          <div className="project__media">
+            <iframe
+              src="https://www.youtube.com/embed/6ndrZoAlMeg"
+              title="Pikobot Promo Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+          <div className="project__body">
+            <div className="project__head">
+              <motion.div className="project__icon" whileHover={{ rotate: -12, scale: 1.12 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Bot size={26} />
               </motion.div>
               <div>
-                <h3 className="font-heading text-xl font-bold text-foreground">Pikobot</h3>
-                <p className="text-xs text-muted-foreground">Desk Companion Robot</p>
+                <h3 className="h3">Pikobot</h3>
+                <small>Desk Companion Robot</small>
               </div>
             </div>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              A charming desk companion robot built on ESP32-C3. Features 50+ facial expressions, a Pomodoro timer, weather station, and interactive personality all packed into a tiny form factor.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-4">
-              {["ESP32-C3", "IoT", "Robotics", "3D Printing"].map((tag) => (
-                <motion.span
-                  key={tag}
-                  whileHover={{ scale: 1.1 }}
-                  className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded-full"
-                >
-                  {tag}
-                </motion.span>
+            <p>A charming desk companion robot built on ESP32-C3. Features 50+ facial expressions, a Pomodoro timer, weather station, and interactive personality all packed into a tiny form factor.</p>
+            <div className="tags">
+              {["ESP32-C3", "IoT", "Robotics", "3D Printing"].map((t) => (
+                <motion.span className="tag" key={t} whileHover={{ scale: 1.1 }}>{t}</motion.span>
               ))}
             </div>
-            <div className="aspect-video rounded-xl overflow-hidden mb-4 border border-border">
-              <iframe
-                src="https://www.youtube.com/embed/6ndrZoAlMeg"
-                title="Pikobot Promo Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full"
-                loading="lazy"
-              />
+            <div className="project__links">
+              <a className="link-arrow" href="https://youtu.be/6ndrZoAlMeg" target="_blank" rel="noopener noreferrer">Watch on YouTube <ArrowUpRight size={16} /></a>
+              <a className="link-arrow" href="https://xenonin.com/pikobot/" target="_blank" rel="noopener noreferrer">Get one at xenonin.com <ArrowUpRight size={16} /></a>
             </div>
-            <motion.a
-              href="https://youtu.be/6ndrZoAlMeg"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ x: 4 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 text-primary text-sm hover:underline"
-            >
-              Watch on YouTube <ExternalLink size={14} />
-            </motion.a>
-          </motion.div>
-        </div>
+          </div>
+        </motion.article>
       </div>
-    </section>
-  );
-};
+
+      <div className="lab">
+        <Reveal className="lab__intro">
+          <h3 className="h3">next from the lab.</h3>
+          <p>New desk gadgets from Xenon Industries, being built at the DIU FabLab.</p>
+          <a className="link-arrow" href="https://xenonin.com" target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start" }}>xenonin.com <ArrowUpRight size={16} /></a>
+        </Reveal>
+        {lab.map((p, i) => (
+          <motion.a
+            key={p.name}
+            className="lab__item"
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ ["--c" as string]: p.c, ["--fg" as string]: p.fg ?? "var(--ink)" }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
+          >
+            <div className="lab__art">{p.art}</div>
+            <div className="lab__meta">
+              <span className="lab__name">{p.name}</span>
+              <span className="pill">Soon</span>
+            </div>
+          </motion.a>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default ProjectsSection;

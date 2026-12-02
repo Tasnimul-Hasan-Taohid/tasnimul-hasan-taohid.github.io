@@ -1,93 +1,95 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#awards", label: "Awards" },
-  { href: "#projects", label: "Projects" },
-  { href: "#media", label: "Media" },
-  { href: "#contact", label: "Contact" },
-];
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { navLinks } from "@/data/content";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.3 });
+
+  // turn the bar light once we scroll past the dark hero
+  useEffect(() => {
+    const onScroll = () => {
+      const hero = document.getElementById("top");
+      const limit = hero ? hero.offsetTop + hero.offsetHeight - 80 : 40;
+      setScrolled(window.scrollY > limit);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // highlight the section you're reading
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    navLinks.forEach((l) => {
+      const el = document.querySelector(l.href);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  const light = scrolled || open;
 
   return (
-    <motion.nav
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-border/50"
-      style={{ background: "rgba(255,255,255,0.8)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-16">
-        <motion.a
-          href="#"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          className="font-heading font-bold text-lg text-foreground tracking-tight"
-        >
-          T<span className="text-primary">.</span>
-        </motion.a>
+    <>
+      <motion.div className="progress" style={{ scaleX: progress }} />
+      <motion.header
+        className={`nav ${light ? "is-scrolled" : ""}`}
+        initial={{ y: -60, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <div className="wrap nav__inner">
+          <motion.a href="#top" className="nav__logo" whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }} aria-label="Tasnimul Hasan Taohid, back to top">
+            taohid<span>.</span>
+          </motion.a>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l, i) => (
-            <motion.a
-              key={l.href}
-              href={l.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + i * 0.05 }}
-              whileHover={{ y: -2, color: "hsl(18 100% 60%)" }}
-              className="text-sm text-muted-foreground transition-colors duration-200 relative"
-            >
-              {l.label}
-            </motion.a>
-          ))}
+          <ul className="nav__links">
+            {navLinks.map((l, i) => (
+              <motion.li key={l.href} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.05 }}>
+                <a href={l.href} className={active === l.href ? "is-active" : ""}>{l.label}</a>
+              </motion.li>
+            ))}
+          </ul>
+
+          <a className="btn btn--ink nav__cta" href="#contact">Say hi</a>
+
+          <button className="nav__toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobileMenu">
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
 
-        {/* Mobile toggle */}
-        <motion.button
-          onClick={() => setOpen(!open)}
-          whileTap={{ scale: 0.9 }}
-          className="md:hidden text-foreground"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </motion.button>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-b border-border/50 overflow-hidden"
-            style={{ background: "rgba(255,255,255,0.95)", backdropFilter: "blur(20px)" }}
-          >
-            <div className="px-6 py-4 flex flex-col gap-4">
-              {links.map((l, i) => (
-                <motion.a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {l.label}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+        <AnimatePresence>
+          {open && (
+            <motion.nav
+              id="mobileMenu"
+              className="nav__mobile"
+              initial={{ height: 0 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <ul>
+                {navLinks.map((l, i) => (
+                  <motion.li key={l.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.05 }}>
+                    <a href={l.href} onClick={() => setOpen(false)}>
+                      {l.label}
+                      <small>0{i + 1}</small>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.header>
+    </>
   );
 };
 

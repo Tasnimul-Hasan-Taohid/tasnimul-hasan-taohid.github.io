@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,8 +5,8 @@
 
 @layer base {
   :root {
-    --background: 40 20% 98%;
-    --foreground: 0 0% 10%;
+    --background: 40 14% 96%;
+    --foreground: 36 10% 10%;
 
     --card: 0 0% 100%;
     --card-foreground: 0 0% 10%;
@@ -15,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 18 100% 60%;
+    --primary: 16 100% 56%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 30 15% 95%;
@@ -36,8 +35,8 @@
 
     --radius: 0.625rem;
 
-    --font-heading: 'DM Sans', 'Inter', sans-serif;
-    --font-body: 'Inter', 'DM Sans', sans-serif;
+    --font-heading: 'Archivo', system-ui, sans-serif;
+    --font-body: 'Archivo', system-ui, sans-serif;
   }
 }
 
@@ -88,10 +87,10 @@ html {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(40 20% 98%);
+  background: #1C1A17;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(20 15% 85%);
+  background: #FF5A1F;
   border-radius: 3px;
 }
 

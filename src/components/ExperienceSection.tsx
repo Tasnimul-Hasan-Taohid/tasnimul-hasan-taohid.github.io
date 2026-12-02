@@ -1,84 +1,69 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, GraduationCap } from "lucide-react";
+import Reveal from "./Reveal";
+import { timeline } from "@/data/content";
 
-const timeline = [
-  { type: "work", title: "Founder & CEO", org: "Bortoni", period: "Jan 2024 – Present", desc: "Pioneering sustainable innovation. Leading product development, business strategy, and global competition entries." },
-  { type: "work", title: "Energy Innovation Fellow", org: "PRAAN – Participatory Research & Action Network", period: "Jun – Oct 2024", desc: "Fellowship focused on energy innovation and sustainable solutions in Bangladesh." },
-  { type: "work", title: "Chief Technology Officer", org: "Xenon Industries", period: "Feb – May 2024", desc: "Led technology strategy and product development for the team." },
-  { type: "edu", title: "Erasmus+ Exchange", org: "UCAM, Murcia, Spain", period: "2025", desc: "International exchange program expanding global perspective and network." },
-  { type: "edu", title: "Bachelor in Innovation & Entrepreneurship", org: "Daffodil International University", period: "2024 – 2027", desc: "GPA 3.82. Active in research, competitions, and entrepreneurial projects." },
-  { type: "edu", title: "HSC in Science", org: "Shahid AHM Kamaruzzaman Govt College", period: "2022 – 2023", desc: "GPA 4.94" },
-];
+const filters = [
+  { id: "all", label: "Everything" },
+  { id: "work", label: "Work" },
+  { id: "edu", label: "Education" },
+] as const;
 
 const ExperienceSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
+  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const items = timeline.filter((t) => filter === "all" || t.type === filter);
 
   return (
-    <section id="experience" className="section-padding" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-primary text-sm tracking-widest uppercase mb-3">Experience & Education</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-2 text-foreground">
-            The <span className="text-gradient">journey</span> so far.
+    <section id="experience" className="section on-ink" aria-labelledby="xpTitle">
+      <div className="wrap xp">
+        <Reveal className="xp__side">
+          <p className="kicker">EXPERIENCE &amp; EDUCATION</p>
+          <h2 className="display h2" id="xpTitle">
+            the <span className="accent">journey</span> so far.
           </h2>
-          <div className="w-16 h-0.5 bg-primary/40 mb-14" />
-        </motion.div>
-
-        <div className="relative">
-          <motion.div
-            initial={{ scaleY: 0 }}
-            animate={inView ? { scaleY: 1 } : {}}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            style={{ transformOrigin: "top" }}
-            className="absolute left-5 top-0 bottom-0 w-px bg-border"
-          />
-
-          <div className="space-y-8">
-            {timeline.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -30 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.2 + i * 0.12 }}
-                className="relative pl-14"
-              >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={inView ? { scale: 1 } : {}}
-                  transition={{ type: "spring", delay: 0.3 + i * 0.12, stiffness: 300 }}
-                  className="absolute left-3 top-1.5 w-5 h-5 rounded-full border-2 border-primary bg-background flex items-center justify-center"
-                >
-                  {item.type === "work" ? (
-                    <Briefcase size={10} className="text-primary" />
-                  ) : (
-                    <GraduationCap size={10} className="text-primary" />
-                  )}
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ x: 6, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="glass-card p-5 cursor-default"
-                >
-                  <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <h3 className="font-heading font-semibold text-foreground">{item.title}</h3>
-                    <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                      {item.period}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-1">{item.org}</p>
-                  <p className="text-sm text-muted-foreground/70">{item.desc}</p>
-                </motion.div>
-              </motion.div>
+          <div className="seg" role="group" aria-label="Filter the timeline">
+            {filters.map((f) => (
+              <button key={f.id} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                {f.label}
+              </button>
             ))}
           </div>
-        </div>
+        </Reveal>
+
+        <ol className="timeline" ref={listRef}>
+          <motion.span className="timeline__line" style={{ ["--fill" as string]: fill }} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, ease: "easeOut" }} />
+          <AnimatePresence mode="popLayout" initial={false}>
+            {items.map((item, i) => (
+              <motion.li
+                layout
+                key={item.title}
+                className={`tl ${item.type === "edu" ? "tl--edu" : ""}`}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 30, transition: { duration: 0.2 } }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+              >
+                <motion.div className="tl__card" whileHover={{ x: 6 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+                  <div className="tl__top">
+                    <span className="tl__type">
+                      {item.type === "work" ? <Briefcase size={14} /> : <GraduationCap size={14} />}
+                      {item.type === "work" ? "Work" : "Education"}
+                    </span>
+                    <span className="tl__when">{item.period}</span>
+                  </div>
+                  <h3 className="h3">{item.title}</h3>
+                  <p className="tl__org">{item.org}</p>
+                  <p className="tl__desc">{item.desc}</p>
+                </motion.div>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ol>
       </div>
     </section>
   );

@@ -1,147 +1,100 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Linkedin, Mail, Send, Instagram, Github } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Linkedin, Mail, Send, Instagram, Github, ArrowUpRight } from "lucide-react";
+import Reveal from "./Reveal";
+import { EMAIL, socials } from "@/data/content";
+
+const icons = { LinkedIn: Linkedin, Instagram, GitHub: Github } as const;
+
+/** Live time in Bangladesh, shown on a little OLED "screen". */
+const DhakaClock = () => {
+  const fmt = () => {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    return [parts.find((p) => p.type === "hour")?.value ?? "--", parts.find((p) => p.type === "minute")?.value ?? "--"];
+  };
+  const [[h, m], setT] = useState(fmt);
+  useEffect(() => {
+    const id = window.setInterval(() => setT(fmt()), 10_000);
+    return () => clearInterval(id);
+  }, []);
+  return <div className="clock" aria-label={`${h}:${m} in Bangladesh`}>{h}<span>:</span>{m}</div>;
+};
+
+const card = (i: number) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.5, delay: 0.05 + i * 0.07 },
+});
 
 const ContactSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    window.location.href = `mailto:tasnimul.bortoni@gmail.com?subject=Message from ${form.name}&body=${form.message}%0A%0AFrom: ${form.email}`;
+    const subject = encodeURIComponent(`Message from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.email}`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
   };
 
   return (
-    <section id="contact" className="section-padding" ref={ref}>
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-primary text-sm tracking-widest uppercase mb-3">Contact</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-2 text-foreground">
-            Let's <span className="text-gradient">connect</span>.
-          </h2>
-          <div className="w-16 h-0.5 bg-primary/40 mb-6" />
-          <p className="text-muted-foreground text-lg mb-12 max-w-lg">
-            Interested in collaborating, investing, or just saying hi? I'd love to hear from you.
-          </p>
-        </motion.div>
+    <section id="contact" className="section" aria-labelledby="contactTitle">
+      <div className="wrap">
+        <Reveal className="section__head">
+          <div>
+            <p className="kicker">CONTACT</p>
+            <h2 className="display h2" id="contactTitle">let's <span className="accent">connect.</span></h2>
+          </div>
+          <p className="lede">Interested in collaborating, investing, or just saying hi? I'd love to hear from you.</p>
+        </Reveal>
 
-        <div className="grid md:grid-cols-5 gap-8 lg:gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-2 space-y-4"
-          >
-            <motion.a
-              href="https://linkedin.com/in/tasnimul-hasan-taohid"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ x: 6, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
-              whileTap={{ scale: 0.98 }}
-              className="glass-card p-5 flex items-center gap-4 transition-all duration-300 block"
-            >
-              <motion.div whileHover={{ rotate: 12 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Linkedin className="text-primary" size={24} />
-              </motion.div>
-              <div>
-                <p className="font-heading font-semibold text-sm text-foreground">LinkedIn</p>
-                <p className="text-xs text-muted-foreground">linkedin.com/in/tasnimul-hasan-taohid</p>
+        <div className="contact">
+          <div className="contact-grid">
+            <motion.a className="contact-card contact-card--main" href={`mailto:${EMAIL}`} {...card(0)} whileHover={{ y: -3 }}>
+              <div className="contact-card__top">
+                <span className="contact-card__label">Email</span>
+                <motion.span whileHover={{ rotate: 12 }}><Mail size={26} /></motion.span>
               </div>
+              <span className="contact-card__value">{EMAIL}</span>
             </motion.a>
 
-            <motion.a
-              href="mailto:tasnimul.bortoni@gmail.com"
-              whileHover={{ x: 6, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
-              whileTap={{ scale: 0.98 }}
-              className="glass-card p-5 flex items-center gap-4 transition-all duration-300 block"
-            >
-              <motion.div whileHover={{ rotate: 12 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Mail className="text-primary" size={24} />
-              </motion.div>
-              <div>
-                <p className="font-heading font-semibold text-sm text-foreground">Email</p>
-                <p className="text-xs text-muted-foreground">tasnimul.bortoni@gmail.com</p>
-              </div>
-            </motion.a>
+            {socials.map((s, i) => {
+              const Icon = icons[s.label as keyof typeof icons];
+              return (
+                <motion.a key={s.label} className="contact-card" href={s.href} target="_blank" rel="noopener noreferrer" {...card(i + 1)}>
+                  <div className="contact-card__top">
+                    <span className="contact-card__label">{s.label}</span>
+                    <motion.span whileHover={{ rotate: 12 }} transition={{ type: "spring", stiffness: 300 }}><Icon size={22} /></motion.span>
+                  </div>
+                  <span className="contact-card__value">{s.value}</span>
+                </motion.a>
+              );
+            })}
 
-            <motion.a
-              href="https://www.instagram.com/tasnimul_x"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ x: 6, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
-              whileTap={{ scale: 0.98 }}
-              className="glass-card p-5 flex items-center gap-4 transition-all duration-300 block"
-            >
-              <motion.div whileHover={{ rotate: 12 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Instagram className="text-primary" size={24} />
-              </motion.div>
-              <div>
-                <p className="font-heading font-semibold text-sm text-foreground">Instagram</p>
-                <p className="text-xs text-muted-foreground">@tasnimul_x</p>
+            <motion.div className="contact-card clock-card" {...card(4)}>
+              <div className="contact-card__top">
+                <span className="contact-card__label">Right now in Bangladesh</span>
               </div>
-            </motion.a>
+              <DhakaClock />
+            </motion.div>
+          </div>
 
-            <motion.a
-              href="https://github.com/Tasnimul-Hasan-Taohid"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ x: 6, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
-              whileTap={{ scale: 0.98 }}
-              className="glass-card p-5 flex items-center gap-4 transition-all duration-300 block"
-            >
-              <motion.div whileHover={{ rotate: 12 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Github className="text-primary" size={24} />
-              </motion.div>
-              <div>
-                <p className="font-heading font-semibold text-sm text-foreground">GitHub</p>
-                <p className="text-xs text-muted-foreground">github.com/Tasnimul-Hasan-Taohid</p>
-              </div>
-            </motion.a>
-          </motion.div>
-
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="md:col-span-3 glass-card p-6 md:p-8 space-y-4"
-          >
-            {[
-              { type: "text", placeholder: "Your name", key: "name" as const },
-              { type: "email", placeholder: "Your email", key: "email" as const },
-            ].map((field) => (
-              <motion.input
-                key={field.key}
-                type={field.type}
-                placeholder={field.placeholder}
-                required
-                value={form[field.key]}
-                onChange={(e) => setForm({ ...form, [field.key]: e.target.value })}
-                whileFocus={{ borderColor: "hsl(18 100% 60% / 0.5)", scale: 1.01 }}
-                className="w-full bg-background border border-border rounded-[10px] px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
-              />
-            ))}
-            <motion.textarea
-              placeholder="Your message"
-              rows={6}
-              required
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              whileFocus={{ borderColor: "hsl(18 100% 60% / 0.5)", scale: 1.01 }}
-              className="w-full bg-background border border-border rounded-[10px] px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 resize-none transition-all"
-            />
-            <motion.button
-              type="submit"
-              whileHover={{ scale: 1.05, boxShadow: "0 12px 30px rgba(255, 107, 53, 0.25)" }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-[10px] text-sm font-medium transition-all w-full sm:w-auto justify-center"
-            >
-              Send Message <Send size={14} />
+          <motion.form className="form" onSubmit={handleSubmit} {...card(2)}>
+            <h3 className="h3">drop a message <ArrowUpRight size={22} style={{ display: "inline", verticalAlign: "-2px", color: "var(--orange)" }} /></h3>
+            <label>
+              Your name
+              <input type="text" placeholder="Your name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+            </label>
+            <label>
+              Your email
+              <input type="email" placeholder="Your email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+            </label>
+            <label>
+              Your message
+              <textarea placeholder="Your message" rows={6} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+            </label>
+            <motion.button type="submit" className="btn btn--orange" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+              Send Message <Send size={16} />
             </motion.button>
           </motion.form>
         </div>

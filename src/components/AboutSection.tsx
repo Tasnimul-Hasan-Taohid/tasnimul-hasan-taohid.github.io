@@ -1,75 +1,80 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, animate, useReducedMotion } from "framer-motion";
 import { MapPin, GraduationCap, Cpu } from "lucide-react";
+import Reveal from "./Reveal";
+import { stats } from "@/data/content";
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  visible: (i: number) => ({
-    opacity: 1, y: 0, scale: 1,
-    transition: { duration: 0.5, delay: 0.2 + i * 0.15, ease: "easeOut" },
-  }),
+const cards = [
+  { icon: MapPin, title: "Based In", text: "Currently on Erasmus+ exchange at UCAM, Murcia, Spain. Originally from Rajshahi, Bangladesh.", c: "var(--orange)" },
+  { icon: GraduationCap, title: "Education", text: "Bachelor in Innovation & Entrepreneurship at Daffodil International University. CGPA 3.82. HSC Science, GPA 4.94", c: "var(--frost)" },
+  { icon: Cpu, title: "Passion", text: "Deep interest in robotics, sustainable tech and building products for social impact.", c: "var(--sage)" },
+];
+
+const Counter = ({ to, prefix = "", suffix = "" }: { to: number; prefix?: string; suffix?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const reduce = useReducedMotion();
+  const [n, setN] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const c = animate(0, to, { duration: 1.4, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, to, reduce]);
+  return (
+    <div className="stat__num" ref={ref}>
+      {prefix}{n}<em>{suffix}</em>
+    </div>
+  );
 };
 
-const AboutSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  const cards = [
-    { icon: MapPin, title: "Based In", text: "Currently on Erasmus+ exchange at UCAM, Murcia, Spain. Originally from Rajshahi, Bangladesh." },
-    { icon: GraduationCap, title: "Education", text: "Bachelor in Innovation & Entrepreneurship at Daffodil International University. CGPA 3.82. HSC Science, GPA 4.94" },
-    { icon: Cpu, title: "Passion", text: "Deep interest in robotics, sustainable tech and building products for social impact." },
-  ];
-
-  return (
-    <section id="about" className="section-padding" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-primary text-sm tracking-widest uppercase mb-3">About</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-2 text-foreground">
-            From rural Bangladesh
-            <br />
-            to the <span className="text-gradient">global stage</span>.
+const AboutSection = () => (
+  <section id="about" className="section" aria-labelledby="aboutTitle">
+    <div className="wrap">
+      <div className="story">
+        <Reveal className="story__text">
+          <p className="kicker" style={{ marginTop: 0 }}>ABOUT</p>
+          <h2 className="display h2" id="aboutTitle">
+            from rural bangladesh to the <span className="accent">global stage.</span>
           </h2>
-          <div className="w-16 h-0.5 bg-primary/40 mb-10" />
-        </motion.div>
+          <p>
+            A <strong>21-year-old entrepreneur</strong> who started his startup journey at 18, now leading <strong>Bortoni</strong> a sustainable innovation company while competing on international stages. With 35+ national and international achievements, Tasnimul is on a mission to build scalable solutions that create lasting change.
+          </p>
+        </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="facts">
           {cards.map((card, i) => (
             <motion.div
-              key={i}
-              custom={i}
-              variants={cardVariants}
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              whileHover={{ y: -8, boxShadow: "0 16px 40px rgba(0,0,0,0.08)" }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="glass-card p-6 cursor-default"
+              key={card.title}
+              className="fact"
+              style={{ ["--c" as string]: card.c }}
+              initial={{ opacity: 0, x: 40, scale: 0.96 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ x: -8, rotate: -0.6 }}
             >
-              <motion.div whileHover={{ rotate: 12, scale: 1.2 }} transition={{ type: "spring", stiffness: 300 }}>
-                <card.icon className="text-primary mb-4" size={24} />
+              <motion.div className="fact__icon" whileHover={{ rotate: 12, scale: 1.1 }} transition={{ type: "spring", stiffness: 300 }}>
+                <card.icon size={24} />
               </motion.div>
-              <h3 className="font-heading font-semibold mb-2 text-foreground">{card.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{card.text}</p>
+              <div>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
             </motion.div>
           ))}
         </div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-muted-foreground text-base leading-relaxed mt-10 max-w-3xl"
-        >
-          A 21-year-old entrepreneur who started his startup journey at 18, now leading Bortoni a sustainable innovation company while competing on international stages. With 35+ national and international achievements, Tasnimul is on a mission to build scalable solutions that create lasting change.
-        </motion.p>
       </div>
-    </section>
-  );
-};
+
+      <Reveal className="stats" style={{ marginTop: "clamp(64px, 8vw, 120px)" }}>
+        {stats.map((s) => (
+          <div className="stat" key={s.label}>
+            <Counter to={s.value} prefix={s.prefix} suffix={s.suffix} />
+            <p>{s.label}</p>
+          </div>
+        ))}
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default AboutSection;
