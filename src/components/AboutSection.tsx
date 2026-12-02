@@ -37,7 +37,7 @@ const AboutSection = () => (
             from rural bangladesh to the <span className="accent">global stage.</span>
           </h2>
           <p>
-            A <strong>21-year-old entrepreneur</strong> who started his startup journey at 18, now leading <strong>Bortoni</strong> a sustainable innovation company while competing on international stages. With 35+ national and international achievements, Tasnimul is on a mission to build scalable solutions that create lasting change.
+            A <strong>21-year-old entrepreneur</strong> who started his startup journey at 18. He is now <strong>CEO &amp; Co-founder of Xenon Industries</strong>, building desk gadgets like the award-winning PikoBot out of the DIU FabLab. Before that he founded Bortoni, a sustainable innovation startup he ran from 2024 to 2025. Tasnimul is on a mission to build scalable products that create lasting change.
           </p>
         </Reveal>
 

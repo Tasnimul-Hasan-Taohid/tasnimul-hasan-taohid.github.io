@@ -55,33 +55,8 @@ const ProjectsSection = () => (
       </Reveal>
 
       <div className="projects">
-        {/* Bortoni */}
-        <motion.article className="project" style={{ ["--c" as string]: "var(--sage)" }} {...card} transition={{ duration: 0.6, delay: 0.05 }}>
-          <div className="project__media">
-            <img src={felightImg} alt="Felight - Bortoni sustainable innovation product" loading="lazy" />
-          </div>
-          <div className="project__body">
-            <div className="project__head">
-              <motion.div className="project__icon" whileHover={{ rotate: 12, scale: 1.12 }} transition={{ type: "spring", stiffness: 300 }}>
-                <Leaf size={26} />
-              </motion.div>
-              <div>
-                <h3 className="h3">Bortoni</h3>
-                <small>Sustainable Innovation Startup</small>
-              </div>
-            </div>
-            <p>A startup pioneering tech-driven sustainable solutions. From agritech innovations to environmental impact products building scalable ventures for create lasting change in Bangladesh and beyond.</p>
-            <div className="tags">
-              {["Agritech", "Sustainability", "Felight"].map((t) => <span className="tag" key={t}>{t}</span>)}
-            </div>
-            <div className="project__links">
-              <a className="link-arrow" href="https://bortonibd.com" target="_blank" rel="noopener noreferrer">Visit bortonibd.com <ArrowUpRight size={16} /></a>
-            </div>
-          </div>
-        </motion.article>
-
         {/* PikoBot */}
-        <motion.article className="project" style={{ ["--c" as string]: "var(--orange)" }} {...card} transition={{ duration: 0.6, delay: 0.15 }}>
+        <motion.article className="project" style={{ ["--c" as string]: "var(--orange)" }} {...card} transition={{ duration: 0.6, delay: 0.05 }}>
           <div className="project__media">
             <iframe
               src="https://www.youtube.com/embed/6ndrZoAlMeg"
@@ -98,7 +73,7 @@ const ProjectsSection = () => (
               </motion.div>
               <div>
                 <h3 className="h3">Pikobot</h3>
-                <small>Desk Companion Robot</small>
+                <small>Desk Companion Robot · Xenon Industries</small>
               </div>
             </div>
             <p>A charming desk companion robot built on ESP32-C3. Features 50+ facial expressions, a Pomodoro timer, weather station, and interactive personality all packed into a tiny form factor.</p>
@@ -113,6 +88,31 @@ const ProjectsSection = () => (
             </div>
           </div>
         </motion.article>
+        {/* Bortoni */}
+        <motion.article className="project" style={{ ["--c" as string]: "var(--sage)" }} {...card} transition={{ duration: 0.6, delay: 0.15 }}>
+          <div className="project__media">
+            <img src={felightImg} alt="Felight - Bortoni sustainable innovation product" loading="lazy" />
+          </div>
+          <div className="project__body">
+            <div className="project__head">
+              <motion.div className="project__icon" whileHover={{ rotate: 12, scale: 1.12 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Leaf size={26} />
+              </motion.div>
+              <div>
+                <h3 className="h3">Bortoni</h3>
+                <small>My previous startup · 2024 – 2025</small>
+              </div>
+            </div>
+            <p>The sustainable innovation startup I founded and led from 2024 to 2025: tech-driven solutions from agritech innovations to environmental impact products, built to create lasting change in Bangladesh and beyond.</p>
+            <div className="tags">
+              {["Agritech", "Sustainability", "Felight"].map((t) => <span className="tag" key={t}>{t}</span>)}
+            </div>
+            <div className="project__links">
+              <a className="link-arrow" href="https://bortonibd.com" target="_blank" rel="noopener noreferrer">Visit bortonibd.com <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+        </motion.article>
+
       </div>
 
       <div className="lab">

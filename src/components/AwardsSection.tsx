@@ -35,7 +35,6 @@ const AwardsSection = () => (
       </ol>
 
       <Reveal className="awards__more" delay={0.1}>
-        <span className="big-pill">+ 35 more <em>national and international</em> achievements</span>
         <a href="#media" className="btn btn--ink">See the award gallery <ArrowDown size={18} /></a>
       </Reveal>
     </div>

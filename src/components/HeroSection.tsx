@@ -5,8 +5,8 @@ import PikoFace from "./PikoFace";
 import FloatingOrbs from "./FloatingOrbs";
 
 const lines = [
-  { text: "md tasnimul", accentFrom: 99 },
-  { text: "hasan taohid", accentFrom: 6 },
+  { text: "Md Tasnimul", accentFrom: 99 },
+  { text: "Hasan Taohid", accentFrom: 6 },
 ];
 
 const HeroSection = () => (
@@ -19,7 +19,7 @@ const HeroSection = () => (
 
       <div className="hero__grid">
         <div>
-        <h1 className="display hero__title" id="heroTitle" aria-label="MD Tasnimul Hasan Taohid">
+        <h1 className="display hero__title" id="heroTitle" aria-label="Md Tasnimul Hasan Taohid">
           {lines.map((line, li) => (
             <span className="line" key={li} aria-hidden="true">
               {line.text.split("").map((ch, ci) => (
@@ -39,7 +39,7 @@ const HeroSection = () => (
         </h1>
 
         <motion.div className="hero__copy" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.7 }}>
-          <p>Founder of Bortoni · Erasmus+ Scholar · Award-winning Innovator building sustainable solutions from Bangladesh to the world.</p>
+          <p>CEO & Co-founder of Xenon Industries · Erasmus+ Scholar · Award-winning Innovator building desk gadgets and sustainable tech from Bangladesh to the world.</p>
           <div className="hero__cta">
             <motion.a href="#contact" className="btn btn--orange" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
               Get in Touch <ArrowUpRight size={18} />
@@ -64,11 +64,11 @@ const HeroSection = () => (
             <motion.div className="hero__ring" animate={{ rotate: 360 }} transition={{ duration: 25, repeat: Infinity, ease: "linear" }} />
             <motion.div className="hero__ring hero__ring--2" animate={{ rotate: -360 }} transition={{ duration: 32, repeat: Infinity, ease: "linear" }} />
             <motion.div className="hero__glow" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
-            <img className="hero__photo" src={heroPhoto} alt="MD Tasnimul Hasan Taohid" width={840} height={900} />
+            <img className="hero__photo" src={heroPhoto} alt="Md Tasnimul Hasan Taohid" width={840} height={900} />
           </div>
 
           <motion.div className="hero__piko" initial={{ opacity: 0, scale: 0, rotate: -30 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", delay: 1.1, stiffness: 160 }}>
-            <PikoFace messages={["hi there!", "35+ WINS", "MADE IN BD", "SAY HI >"]} />
+            <PikoFace messages={["hi there!", "XENON CEO", "MADE IN BD", "SAY HI >"]} />
           </motion.div>
 
           <motion.div

@@ -35,16 +35,17 @@ export const socials = [
   { label: "GitHub", value: "github.com/Tasnimul-Hasan-Taohid", href: "https://github.com/Tasnimul-Hasan-Taohid" },
 ];
 
-export const stats = [
-  { value: 35, suffix: "+", label: "national and international achievements" },
-  { value: 6, prefix: "$", suffix: "K+", label: "in grants won for Bortoni" },
+export const stats: { value: number; prefix?: string; suffix: string; label: string }[] = [
   { value: 2, suffix: "", label: "startups built: Bortoni and Xenon Industries" },
+  { value: 6, suffix: "", label: "people on the Xenon Industries team" },
+  { value: 3, suffix: "", label: "new Xenon gadgets on the way" },
   { value: 18, suffix: "", label: "the age he started his startup journey" },
 ];
 
 export type TimelineItem = { type: "work" | "edu"; title: string; org: string; period: string; desc: string };
 export const timeline: TimelineItem[] = [
-  { type: "work", title: "Founder & CEO", org: "Bortoni", period: "Jan 2024 – Present", desc: "Pioneering sustainable innovation. Leading product development, business strategy, and global competition entries." },
+  { type: "work", title: "CEO & Co-founder", org: "Xenon Industries", period: "Now", desc: "Leading a desk-gadget startup at the DIU FabLab. Makers of PikoBot, winner at the Bangladesh ICT & Innovation Awards 2026, with TofuBot, Zen Lamp and a clock on the way." },
+  { type: "work", title: "Founder & CEO", org: "Bortoni", period: "Jan 2024 – 2025", desc: "Pioneered sustainable innovation. Led product development, business strategy, and global competition entries." },
   { type: "work", title: "Energy Innovation Fellow", org: "PRAAN – Participatory Research & Action Network", period: "Jun – Oct 2024", desc: "Fellowship focused on energy innovation and sustainable solutions in Bangladesh." },
   { type: "work", title: "Chief Technology Officer", org: "Xenon Industries", period: "Feb – May 2024", desc: "Led technology strategy and product development for the team." },
   { type: "edu", title: "Erasmus+ Exchange", org: "UCAM, Murcia, Spain", period: "2025", desc: "International exchange program expanding global perspective and network." },
@@ -75,7 +76,7 @@ export const outlets: { name: string; desc: string; link?: string }[] = [
 ];
 
 export const gallery = [
-  { src: unepAward, caption: "UNEP Environmental Impact Award · $2,000 Grant" },
+  { src: unepAward, caption: "UNEP Environmental Impact Award" },
   { src: inspiringHeroes, caption: "Prothom Alo Inspiring Heroes · Gold Medal Ceremony" },
   { src: hultPrize, caption: "Hult Prize Champion · Daffodil International University" },
   { src: erasmusScholarship, caption: "Erasmus+ Semester Exchange Scholarship · UCAM, Spain (Spring 2026)" },
@@ -83,8 +84,8 @@ export const gallery = [
   { src: startupWorldCup, caption: "Startup World Cup Bangladesh · Top 6 Nationally" },
   { src: ewcFinalist, caption: "Entrepreneurship World Cup 2024 · National Finalist" },
   { src: energyInnovation, caption: "Energy Innovation Challenge · Best IdeaBuzz Winner" },
-  { src: simcubatorCheque, caption: "SIMcubator Bangladesh · $4,000 Grant for Bortoni" },
-  { src: uihBortoni, caption: "University Innovation Hub · 40,000 BDT Grant for Bortoni" },
+  { src: simcubatorCheque, caption: "SIMcubator Bangladesh · Grant for Bortoni" },
+  { src: uihBortoni, caption: "University Innovation Hub · Grant for Bortoni" },
   { src: startupShowcase, caption: "Startup Showcase · Bortoni" },
   { src: ruscScience, caption: "7th RUSC National Science Fiesta · Champion" },
   { src: jrcHackathon, caption: "JRC Board Hackathon 2023 · 2nd Runner Up" },

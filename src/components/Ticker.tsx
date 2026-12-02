@@ -1,6 +1,6 @@
 import { awards } from "@/data/content";
 
-const items = [...awards.map((a) => a.title), "Erasmus+ Scholar", "35+ achievements"];
+const items = [...awards.map((a) => a.title), "Erasmus+ Scholar", "CEO & Co-founder, Xenon Industries"];
 
 const Ticker = () => (
   <div className="ticker" aria-label="Highlights">

@@ -121,7 +121,7 @@ body.site {
 
 /* ---------- hero ---------- */
 .hero { position: relative; background: var(--ink); color: var(--pla); padding: clamp(28px, 5vw, 64px) 0 clamp(64px, 8vw, 110px); overflow: hidden; isolation: isolate; }
-.hero__title { font-size: clamp(48px, 8vw, 118px); }
+.hero__title { font-size: clamp(46px, 7.6vw, 112px); text-transform: none; letter-spacing: -0.04em; }
 .hero__title .line { display: block; white-space: nowrap; }
 .hero__title .char { display: inline-block; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; }

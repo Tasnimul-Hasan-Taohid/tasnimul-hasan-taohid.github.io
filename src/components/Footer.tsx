@@ -9,7 +9,7 @@ const Footer = () => (
       <div className="footer__top">
         <div className="footer__brand">
           <span className="nav__logo">taohid<span>.</span></span>
-          <p>Founder of Bortoni · Erasmus+ Scholar · Award-winning Innovator building sustainable solutions from Bangladesh to the world.</p>
+          <p>CEO & Co-founder of Xenon Industries · Erasmus+ Scholar · Award-winning Innovator building desk gadgets and sustainable tech from Bangladesh to the world.</p>
         </div>
         <div>
           <h3>On this page</h3>
@@ -45,7 +45,7 @@ const Footer = () => (
       </div>
 
       <div className="footer__legal">
-        <span>© {new Date().getFullYear()} MD Tasnimul Hasan Taohid. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Md Tasnimul Hasan Taohid. All rights reserved.</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
